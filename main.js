@@ -3,13 +3,31 @@ console.log("Hello World!")
 // Step 1
 
 // create a function
-
+function getComputerChoice() {
+  
 // Generate a random number between 0 and 2
+let randomNumber = Math.floor(Math.random() * 3);
 
 // If it's 0, set the choice to "rock"
-
+if (randomNumber === 0) {
+  return "rock";
+}
 // If it's 1, set the choice to  "paper"
-
+else if (randomNumber === 1) {
+  return "paper";
+}
 // IF it's 2, set the choice to  "scissors"
+else {
+  return "scissors";
+}
+} // Return the computer's choice
 
-// Return the computer's choice
+console.log(getComputerChoice())
+
+// Step 2
+
+function getHumanChoice() {
+  prompt("Enter your choice!")
+} 
+
+getHumanChoice()
