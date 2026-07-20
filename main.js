@@ -26,8 +26,11 @@ console.log(getComputerChoice())
 
 // Step 2
 
-function getHumanChoice() {
-  prompt("Enter your choice!")
-} 
+// ask user for a choice in a prompt
+// store that value in a variable
+// turn these two into a function, so that it can be used whenever needed
 
-getHumanChoice()
+function getHumanChoice() {
+  const HumanChoice =  prompt("Enter your choice!");
+  //console.log(HumanChoice);
+} 
