@@ -34,3 +34,12 @@ function getHumanChoice() {
   const HumanChoice =  prompt("Enter your choice!");
   //console.log(HumanChoice);
 } 
+
+// Step 4
+
+// declare two variables and initialize them with 0
+// one variable is humanScore
+// another one is computerScore
+
+let humanScore = 0;
+let computerScore = 0;
