@@ -22,7 +22,7 @@ else {
 }
 } // Return the computer's choice
 
-console.log(getComputerChoice())
+//console.log(getComputerChoice())
 
 // Step 2
 
@@ -32,7 +32,7 @@ console.log(getComputerChoice())
 
 function getHumanChoice() {
   const HumanChoice =  prompt("Enter your choice!");
-  //console.log(HumanChoice);
+  //console.log(typeof HumanChoice);
 } 
 
 // Step 4
@@ -43,3 +43,37 @@ function getHumanChoice() {
 
 let humanScore = 0;
 let computerScore = 0;
+
+// Step 5
+
+// create a function named playRound
+// define two parameters for it: humanChoice, computerChoice
+// make humanChoice parameter case-insensitive
+// show the result on the console
+// increment the humanScore or computerScore variable based on the round winner.
+
+function playRound(humanChoice, computerChoice) {
+  // your code here!
+  humanChoice = humanChoice.trim().toLowerCase(); // this will make the humanChoice case-insensitive
+
+  // conditionals for the game or u could say scoring rules?
+  if (humanChoice === "rock" && computerChoice === "paper") {
+    console.log("You lose! Paper beats Rock");
+    computerScore++;
+  } else if (humanChoice === "paper" && computerChoice === "scissors") {
+    console.log("You lose! Scissors beats Paper");
+    computerScore++;
+  } else if (humanChoice === "scissors" && computerChoice === "rock"){
+    console.log("You lose! Rock beats Scissors");
+    computerScore++;
+  } else {
+    console.log("You win! You have beaten the computer");
+    humanScore++;
+  }
+
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
