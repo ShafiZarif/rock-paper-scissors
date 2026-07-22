@@ -110,9 +110,9 @@ function playGame() {
   if (humanScore === computerScore) { 
     console.log("It's a tie!");
   } else if (humanScore > computerScore) {
-    console.log("Whoa! You won, yayyy!");
+    console.log("Whoa! You won, yayyy!😛🥳");
   } else {
-    console.log("Ugh, noooo! You've lost the round!!");
+    console.log("Ugh, noooo! You've lost the round!!😔");
   }
 }
 
