@@ -54,7 +54,7 @@ let computerScore = 0;
 
 function playRound(humanChoice, computerChoice) {
   // your code here!
-  humanChoice = humanChoice.trim().toLowerCase(); // this will make the humanChoice case-insensitive
+  humanChoice = humanChoice.toLowerCase(); // this will make the humanChoice case-insensitive
 
   // conditionals for the game or u could say scoring rules?
   if (humanChoice === "rock" && computerChoice === "paper") {
