@@ -1,4 +1,4 @@
-console.log("Hello World!")
+//console.log("Hello World!")
 
 // Step 1
 
@@ -77,3 +77,23 @@ const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection);
+
+function playGame() {
+  // play the game for 5 rounds
+  playRound(humanSelection, computerSelection);
+  playRound(humanSelection, computerSelection);
+  playRound(humanSelection, computerSelection);
+  playRound(humanSelection, computerSelection);
+  playRound(humanSelection, computerSelection);
+
+  // compare humanScore and computerScore
+  if (humanScore === computerScore) { 
+    console.log("It's a tie!");
+  } else if (humanScore > computerScore) {
+    console.log("Whoa! You won, yayyy!");
+  } else {
+    console.log("Ugh, noooo! You've lost!!");
+  }
+}
+
+playGame();
