@@ -32,67 +32,87 @@ else {
 
 function getHumanChoice() {
   const HumanChoice =  prompt("Enter your choice!");
-  //console.log(typeof HumanChoice);
+  return HumanChoice;
 } 
 
-// Step 4
-
-// declare two variables and initialize them with 0
-// one variable is humanScore
-// another one is computerScore
-
-let humanScore = 0;
-let computerScore = 0;
-
-// Step 5
-
-// create a function named playRound
-// define two parameters for it: humanChoice, computerChoice
-// make humanChoice parameter case-insensitive
-// show the result on the console
-// increment the humanScore or computerScore variable based on the round winner.
-
-function playRound(humanChoice, computerChoice) {
-  // your code here!
-  humanChoice = humanChoice.toLowerCase(); // this will make the humanChoice case-insensitive
-
-  // conditionals for the game or u could say scoring rules?
-  if (humanChoice === "rock" && computerChoice === "paper") {
-    console.log("You lose! Paper beats Rock");
-    computerScore++;
-  } else if (humanChoice === "paper" && computerChoice === "scissors") {
-    console.log("You lose! Scissors beats Paper");
-    computerScore++;
-  } else if (humanChoice === "scissors" && computerChoice === "rock"){
-    console.log("You lose! Rock beats Scissors");
-    computerScore++;
-  } else {
-    console.log("You win! You have beaten the computer");
-    humanScore++;
-  }
-
-}
-
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-playRound(humanSelection, computerSelection);
 
 function playGame() {
+  // Step 4
+
+  // declare two variables and initialize them with 0
+  // one variable is humanScore
+  // another one is computerScore
+
+  let humanScore = 0;
+  let computerScore = 0;
+  
+  // Step 5
+
+  // create a function named playRound
+  // define two parameters for it: humanChoice, computerChoice
+  // make humanChoice parameter case-insensitive
+  // show the result on the console
+  // increment the humanScore or computerScore variable based on the round winner.
+
+  function playRound(humanChoice, computerChoice) {
+    // your code here!
+    humanChoice = humanChoice.toLowerCase(); 
+    // this will make the humanChoice case-insensitive
+
+    // conditionals for the game or u could say scoring rules?
+    if (humanChoice === "rock" && computerChoice === "paper") {
+      console.log("You lose! Paper beats Rock");
+      computerScore++;
+    } else if (humanChoice === "paper" && computerChoice === "scissors") {
+      console.log("You lose! Scissors beats Paper");
+      computerScore++;
+    } else if (humanChoice === "scissors" && computerChoice === "rock"){
+      console.log("You lose! Rock beats Scissors");
+      computerScore++;
+    } else if (humanChoice === computerChoice) {
+      console.log("It's a tie, hehehe");
+    } else {
+      console.log("You win! You have beaten the computer");
+      humanScore++;
+    }
+
+  }
+  
   // play the game for 5 rounds
+  
+  console.log("round 1");
+  let humanSelection = getHumanChoice();
+  let computerSelection = getComputerChoice();
   playRound(humanSelection, computerSelection);
+  
+  console.log("round 2");
+  humanSelection = getHumanChoice();
+  computerSelection = getComputerChoice();
   playRound(humanSelection, computerSelection);
+  
+  console.log("round 3");
+  humanSelection = getHumanChoice();
+  computerSelection = getComputerChoice();
   playRound(humanSelection, computerSelection);
+
+  console.log("round 4");
+  humanSelection = getHumanChoice();
+  computerSelection = getComputerChoice();
   playRound(humanSelection, computerSelection);
+
+  console.log("round 5");
+  humanSelection = getHumanChoice();
+  computerSelection = getComputerChoice();
   playRound(humanSelection, computerSelection);
 
   // compare humanScore and computerScore
+  console.log("THE RESULT 😈");
   if (humanScore === computerScore) { 
     console.log("It's a tie!");
   } else if (humanScore > computerScore) {
     console.log("Whoa! You won, yayyy!");
   } else {
-    console.log("Ugh, noooo! You've lost!!");
+    console.log("Ugh, noooo! You've lost the round!!");
   }
 }
 
