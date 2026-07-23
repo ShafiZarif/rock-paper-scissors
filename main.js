@@ -1,4 +1,4 @@
-//console.log("Hello World!")
+
 
 // Step 1
 
@@ -22,7 +22,7 @@ function getComputerChoice() {
   }
 } // Return the computer's choice
 
-//console.log(getComputerChoice())
+
 
 // Step 2
 
