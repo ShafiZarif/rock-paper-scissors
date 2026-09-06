@@ -1,85 +1,74 @@
-// Step 1
-
-// create a function
 function getComputerChoice() {
-  // Generate a random number between 0 and 2
-  let randomNumber = Math.floor(Math.random() * 3);
-
-  // If it's 0, set the choice to "rock"
-  if (randomNumber === 0) {
-    return 'rock';
-  }
-  // If it's 1, set the choice to  "paper"
-  else if (randomNumber === 1) {
-    return 'paper';
-  }
-  // IF it's 2, set the choice to  "scissors"
-  else {
-    return 'scissors';
-  }
-} // Return the computer's choice
-
-// Step 2
-
-// ask user for a choice in a prompt
-// store that value in a variable
-// turn these two into a function, so that it can be used whenever needed
-
-function getHumanChoice() {
-  const HumanChoice = prompt('Enter your choice!');
-  return HumanChoice;
+  const choice = ['rock', 'paper', 'scissors'];
+  let randomNumber = Math.floor(Math.random() * choice.length);
+  return choice[randomNumber];
 }
 
-function playGame() {
-  // Step 4
+// buttons for user
+const rockBtn = document.querySelector('#rock');
+const paperBtn = document.querySelector('#paper');
+const scissorsBtn = document.querySelector('#scissors');
 
-  // declare two variables and initialize them with 0
-  // one variable is humanScore
-  // another one is computerScore
+// global score counter
+let humanScore = 0;
+let computerScore = 0;
 
-  let humanScore = 0;
-  let computerScore = 0;
+// result div from HTML
+const resultDiv = document.querySelector('#resultholder');
 
-  // Step 5
-
-  // create a function named playRound
-  // define two parameters for it: humanChoice, computerChoice
-  // make humanChoice parameter case-insensitive
-  // show the result on the console
-  // increment the humanScore or computerScore variable based on the round winner.
-
-  function playRound(humanChoice, computerChoice) {
-    // your code here!
-    humanChoice = humanChoice.toLowerCase();
-    // this will make the humanChoice case-insensitive
-
-    // conditionals for the game or u could say scoring rules?
-    if (humanChoice === 'rock' && computerChoice === 'paper') {
-      console.log('You lose! Paper beats Rock');
-      computerScore++;
-    } else if (humanChoice === 'paper' && computerChoice === 'scissors') {
-      console.log('You lose! Scissors beats Paper');
-      computerScore++;
-    } else if (humanChoice === 'scissors' && computerChoice === 'rock') {
-      console.log('You lose! Rock beats Scissors');
-      computerScore++;
-    } else if (humanChoice === computerChoice) {
-      console.log("It's a tie, hehehe");
-    } else {
-      console.log('You win! You have beaten the computer');
-      humanScore++;
-    }
+function playRound(playerSelection) {
+  // if anyone has reached 5 points, stop the game
+  if (humanScore === 5 || computerScore === 5) {
+    return;
   }
 
-  // compare humanScore and computerScore
-  console.log('THE RESULT 😈');
-  if (humanScore === computerScore) {
-    console.log("It's a tie!");
-  } else if (humanScore > computerScore) {
-    console.log('Whoa! You won, yayyy!😛🥳');
+  let computerChoice = getComputerChoice();
+
+  let roundResult = '';
+
+  // comparing the result to find winner
+  if (playerSelection === computerChoice) {
+    roundResult = "It's a tie! lol";
+  } else if (
+    (playerSelection === 'rock' && computerChoice === 'scissors') ||
+    (playerSelection === 'paper' && computerChoice === 'rock') ||
+    (playerSelection === 'scissors' && computerChoice === 'paper')
+  ) {
+    humanScore += 1;
+    roundResult = 'You win! You have beaten the computer';
   } else {
-    console.log("Ugh, noooo! You've lost the round!!😔");
+    computerScore += 1;
+    roundResult = "Ugh, noooo! You've lost the round!!😔";
+  }
+
+  // display the running score
+  resultDiv.textContent =
+    roundResult +
+    '( You: ' +
+    humanScore +
+    ' | Computer: ' +
+    computerScore +
+    ')';
+
+  // announce winner if someone reaches 5 points
+  if (humanScore === 5) {
+    resultDiv.textContent =
+      resultDiv.textContent + ' 🎉 GAME OVER: You won the game!';
+  } else if (computerScore === 5) {
+    resultDiv.textContent =
+      resultDiv.textContent + ' 💻 GAME OVER: Computer won the game!';
   }
 }
 
-playGame();
+// add event listener to the buttons
+rockBtn.addEventListener('click', () => {
+  playRound('rock');
+});
+
+paperBtn.addEventListener('click', () => {
+  playRound('paper');
+});
+
+scissorsBtn.addEventListener('click', () => {
+  playRound('scissors');
+});
