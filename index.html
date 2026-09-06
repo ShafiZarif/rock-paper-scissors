@@ -1,17 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rock Paper Scissors</title>
-  <script src="./main.js"></script>
-</head>
-<body>
-  <div>
-    It's a Rock Paper Scissors game.
-  </div>
-  <div>
-    Enjoy!
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors Game!</title>
+    <script defer src="./main.js"></script>
+    <style>
+      body {
+        background-color: lavender;
+        text-align: center;
+        font-family: sans-serif;
+      }
+      #header {
+        font-size: 32px;
+        margin: 20px;
+      }
+      #resultholder {
+        background-color: darkolivegreen;
+        color: white; /* White text so you can read it */
+        font-size: 20px;
+        width: 80%;
+        margin: 0 auto;
+        padding: 30px;
+        min-height: 50px;
+      }
+      #buttonholder {
+        margin: 30px;
+      }
+      button {
+        height: 50px;
+        width: 120px;
+        font-size: 18px;
+        background-color: yellowgreen;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        margin: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header">It's a Rock Paper Scissors game.</div>
+    <div id="resultholder">Click a button below to start playing!</div>
+    <div id="buttonholder">
+      <button id="rock">Rock</button>
+      <button id="paper">Paper</button>
+      <button id="scissors">Scissors</button>
+    </div>
+    <div>Enjoy!</div>
+  </body>
 </html>
